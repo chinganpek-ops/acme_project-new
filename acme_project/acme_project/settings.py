@@ -99,3 +99,4 @@ EMAIL_FILE_PATH = BASE_DIR / 'sent_emails'
 DEFAULT_FROM_EMAIL = 'noreply@acme.local'
 
 LOGIN_REDIRECT_URL = 'pages:homepage'
+LOGIN_URL = 'login'

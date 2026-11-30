@@ -1,8 +1,6 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <form method="post" action="{% url 'logout' %}">
-  {% csrf_token %}
-  <button type="submit">Выйти</button>
-</form>
+  <h1>Вы вышли из системы</h1>
+  <p><a href="{% url 'login' %}">Войти снова</a></p>
 {% endblock content %} 

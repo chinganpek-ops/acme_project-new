@@ -7,11 +7,7 @@ from .forms import BirthdayForm
 from .models import Birthday
 from .utils import calculate_birthday_countdown
 
-class LogoutGetView(LogoutView):
-    """LogoutView, разрешающий GET-запросы (для учебного проекта)."""
-    http_method_names = ['get', 'post', 'options']
 
-    
 class BirthdayListView(ListView):
     model = Birthday
     ordering = 'id'
