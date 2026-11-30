@@ -1,6 +1,8 @@
 # birthday/models.py
 from django.db import models
 from django.urls import reverse
+from django.conf import settings
+from django.db import models
 
 from .validators import real_age
 
@@ -17,7 +19,13 @@ class Birthday(models.Model):
                     fields=('first_name', 'last_name', 'birthday'),
                     name='unique_birthday_person',
                 ),
-            )
+                )
+    author = models.ForeignKey(settings.AUTH_USER_MODEL,
+                               on_delete=models.CASCADE,
+                                related_name='birthdays',
+                                verbose_name='Автор записи',
+                                null=True,)
+            
     image = models.ImageField('Фото', upload_to='birthdays_images/', blank=True)
 
     def get_absolute_url(self):

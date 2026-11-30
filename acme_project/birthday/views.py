@@ -1,7 +1,16 @@
 # birthday/views.py
+from django.contrib.auth.mixins import (
+    LoginRequiredMixin,
+    UserPassesTestMixin,
+)
 from django.urls import reverse_lazy
-from django.views.generic import (CreateView, DeleteView, DetailView, ListView, UpdateView,)
-from django.contrib.auth.views import LogoutView
+from django.views.generic import (
+    CreateView,
+    DeleteView,
+    DetailView,
+    ListView,
+    UpdateView,
+)
 
 from .forms import BirthdayForm
 from .models import Birthday
@@ -14,21 +23,39 @@ class BirthdayListView(ListView):
     paginate_by = 10
     context_object_name = 'birthdays'
 
-class BirthdayMixin:
+
+class OnlyAuthorMixin(UserPassesTestMixin):
+
+    def test_func(self):
+        birthday = self.get_object()
+        return birthday.author == self.request.user
+
+
+class BirthdayCreateView(LoginRequiredMixin, CreateView):
+    model = Birthday
+    form_class = BirthdayForm
+
+    def form_valid(self, form):
+        form.instance.author = self.request.user
+        return super().form_valid(form)
+
+
+class BirthdayUpdateView(
+    LoginRequiredMixin,
+    OnlyAuthorMixin,
+    UpdateView,
+):
+    model = Birthday
+    form_class = BirthdayForm
+
+
+class BirthdayDeleteView(
+    LoginRequiredMixin,
+    OnlyAuthorMixin,
+    DeleteView,
+):
     model = Birthday
     success_url = reverse_lazy('birthday:list')
-
-
-class BirthdayCreateView(BirthdayMixin, CreateView):
-    form_class = BirthdayForm
-
-
-class BirthdayUpdateView(BirthdayMixin, UpdateView):
-    form_class = BirthdayForm
-
-
-class BirthdayDeleteView(BirthdayMixin, DeleteView):
-    pass
 
 
 class BirthdayDetailView(DetailView):

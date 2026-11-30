@@ -12,6 +12,7 @@
               Главная
             </a>
           </li>
+          {% if user.is_authenticated %}
           <li class="nav-item">
             <a
               class="nav-link{% if view_name == 'birthday:create' %} active{% endif %}"
@@ -20,6 +21,15 @@
               Калькулятор дней рождения
             </a>
           </li>
+          <li class="nav-item">
+            <span class="navbar-text">
+              Пользователь: <b>{{ user.username }}</b>
+            </span>
+          </li>
+          {# Ссылка смены пароля и POST-форма выхода остаются здесь. #}
+        {% else %}
+          {# Ссылки входа и регистрации остаются здесь. #}
+        {% endif %}
           <li class="nav-item">
             <a
               class="nav-link{% if view_name == 'birthday:list' %} active{% endif %}"
