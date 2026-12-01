@@ -31,3 +31,4 @@ if settings.DEBUG:
     # urls.py
 ...
 handler404 = 'core.views.page_not_found'
+handler403 = 'core.views.permission_denied'
