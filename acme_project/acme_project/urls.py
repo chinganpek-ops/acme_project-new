@@ -28,3 +28,6 @@ if settings.DEBUG:
         settings.MEDIA_URL,
         document_root=settings.MEDIA_ROOT,
     )
+    # urls.py
+...
+handler404 = 'core.views.page_not_found'
