@@ -23,6 +23,17 @@
           </a>
         </div>
 
+        {% with all_tags=birthday.tags.all %}
+          {% if all_tags %}
+            <p class="mb-1">
+              {{ all_tags|join:", "|lower|capfirst }}
+              {% if birthday.author %}
+                пользователя {{ birthday.author.username }}
+              {% endif %}
+            </p>
+          {% endif %}
+        {% endwith %}
+
         {% if birthday.author == user %}
           <div>
             <a href="{% url 'birthday:edit' birthday.pk %}">

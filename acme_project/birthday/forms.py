@@ -3,7 +3,7 @@ from django import forms
 from django.core.exceptions import ValidationError
 
 # Импортируем класс модели Birthday
-from .models import Birthday, Congratulation
+from .models import Birthday, Congratulation, Tag
 
 
 BEATLES = {
@@ -20,7 +20,7 @@ class BirthdayForm(forms.ModelForm):
     # Все настройки задаём в подклассе Meta
     class Meta:
         model = Birthday
-        fields = ('first_name', 'last_name', 'birthday', 'image')
+        fields = ('first_name', 'last_name', 'birthday', 'image', 'tags')
         widgets = {
             'birthday': forms.DateInput(
                 format='%Y-%m-%d',
@@ -35,7 +35,7 @@ class CongratulationForm(forms.ModelForm):
         model = Congratulation
         fields = ('text',) 
 
-        
+
     def clean_first_name(self):
         # Получаем значение имени из словаря очищенных данных
         first_name = self.cleaned_data['first_name']

@@ -9,7 +9,7 @@ class Tag(models.Model):
     tag = models.CharField('Тег', max_length=20)
 
     def __str__(self) -> str:
-        return self.tag
+        return str(self.tag)
 
 
 class Birthday(models.Model):
