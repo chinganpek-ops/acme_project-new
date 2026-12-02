@@ -5,7 +5,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Этот ключ подходит только для локальной учебной разработки.
 SECRET_KEY = 'django-insecure-acme-project-development-key'
 
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = ['127.0.0.1', 'localhost', 'testserver']
 

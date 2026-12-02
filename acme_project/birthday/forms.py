@@ -3,7 +3,7 @@ from django import forms
 from django.core.exceptions import ValidationError
 
 # Импортируем класс модели Birthday
-from .models import Birthday
+from .models import Birthday, Congratulation
 
 
 BEATLES = {
@@ -28,6 +28,14 @@ class BirthdayForm(forms.ModelForm):
             ),
         }
 
+
+class CongratulationForm(forms.ModelForm):
+
+    class Meta:
+        model = Congratulation
+        fields = ('text',) 
+
+        
     def clean_first_name(self):
         # Получаем значение имени из словаря очищенных данных
         first_name = self.cleaned_data['first_name']
